@@ -1,0 +1,61 @@
+* { box-sizing:border-box }
+body { margin:auto; width:min(1130px,92%); background:#f6f5f2; color:#222326; font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+header,footer,.row,.palette { display:flex; align-items:center; justify-content:space-between }
+header { padding:clamp(22px,6vh,74px) 0 30px }
+h1,h2,fieldset,legend { margin:0; padding:0; border:none }
+h1,h2 { font-size:24px; letter-spacing:-.05em }
+h1,a,button { display:inline-flex; align-items:center; gap:8px }
+h1 { gap:12px }
+h1 svg { width:36px }
+a,button { color:inherit; font:inherit; font-size:14px; text-decoration:none; border:none; background:none; padding:0; cursor:pointer }
+a:hover { text-decoration:underline }
+button:hover { opacity:.8 }
+svg:not(h1 svg) { width:18px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+main { display:grid; grid-template-columns:1fr 354px; gap:20px }
+#preview,form { border-radius:24px; position:relative }
+#preview {
+  display:grid; place-items:center; color:#fff; background-color:#121317;
+  background-image:radial-gradient(circle,#ffffff1a 1px,transparent 1.2px);
+  background-size:22px 22px; background-position:center;
+}
+#preview.light { background-color:#fff; color:#16171a; background-image:radial-gradient(circle,#0002 1px,transparent 1.2px) }
+#preview.expanded { position:fixed; inset:0; z-index:2; border-radius:0 }
+body:has(.expanded) { overflow:hidden }
+.live,#expand,#play { position:absolute; display:flex; align-items:center; gap:9px; font-size:13px }
+.live { left:26px; top:28px }
+.live b { background:#51db99; border-radius:50%; width:7px; height:7px; box-shadow:0 0 0 4px #51db9920 }
+.paused .live b { background:#999; box-shadow:none }
+#expand,#play { border:1px solid color-mix(in srgb,currentColor 18%, transparent); background:color-mix(in srgb,currentColor 6%,transparent); border-radius:40px; justify-content:center }
+#expand { top:18px; right:18px; width:40px; height:40px }
+#play { bottom:24px; padding:11px 20px; gap:5px }
+#play svg { stroke-width:3 }
+form { background:white; padding:30px; border:1px solid #e8e7e3 }
+.row:first-child { padding-bottom:21px; border-bottom:1px solid #eee }
+button[type=reset],footer { color:#606064; font-size:14px }
+.row + .row, .palette + .row, input + .row,fieldset { margin-top:26px }
+output { font:13px ui-monospace,monospace; color:#545459; background:#f5f5f4; padding:4px 8px; border-radius:6px }
+.palette { margin-top:14px }
+.palette button,.picker { border-radius:50%; position:relative; width:32px; height:32px }
+.palette [aria-pressed=true] { outline:2px solid #262626; outline-offset:3px }
+.picker { border:1px dashed #aaa; display:grid; place-items:center; font-size:20px }
+.picker:focus-within { outline:2px solid blue }
+#color { opacity:0; position:absolute; inset:0; width:100%; height:100%; cursor:pointer }
+input[type=range] { width:100%; margin:14px 0 0; cursor:pointer; accent-color:#262626 }
+.modes { display:flex; background:#f3f3f1; padding:4px; border-radius:12px; margin-top:12px }
+.modes label { flex:1; text-align:center; cursor:pointer; padding:8px; border-radius:9px; font-size:14px; position:relative }
+.modes input { position:absolute; opacity:0; inset:0; width:100%; cursor:pointer }
+.modes label:has(:checked) { background:white; box-shadow:0 1px 5px #0001 }
+.modes label:has(:focus-visible) { outline:2px solid blue }
+#copy { border-radius:12px; background:#212226; color:white; width:100%; justify-content:center; padding:15px; margin-top:28px; font-weight:600 }
+textarea { width:100%; height:100px }
+footer { padding:22px 4px }
+@media(max-width:800px) {
+  main { grid-template-columns:100% }
+  #preview { min-height:calc(min(240px,60vw,42vh) * 1.42 + 155px) }
+  form { padding:23px }
+  h1 { font-size:19px; gap:6px }
+  h1 svg { width:28px }
+  header a, footer, footer a { font-size:12px; gap:3px }
+  footer { flex-wrap:wrap; gap:12px }
+}
+#preview.expanded { min-height:0 }

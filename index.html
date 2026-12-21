@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary Loader · Mykyta Mokhynia</title>
+  <link rel="stylesheet" href="loader.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#222326"/><path d="M7 15l11-6 11 6-11 6z" fill="#ff7148"/><path d="M7 21l11 6 11-6" fill="none" stroke="#fff" stroke-width="2.5"/></svg>Binary Loader</h1>
+    <a href="https://github.com/mykyta-mokhynia/loader_binary/tree/codex/loader-demo">View on GitHub <svg viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+  </header>
+  <main>
+    <section aria-label="Loader preview" id="preview">
+      <span class="live"><b></b><span>Live preview</span></span>
+      <button id="expand" aria-label="Expand preview"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></button>
+      <div class="binary-loader" role="status">
+        <span class="binary-stream" aria-hidden="true">
+          <i>0</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>1</i><i>0</i>
+        </span>
+        <span class="binary-chip" aria-hidden="true"></span>
+        <span class="binary-label">Loading...</span>
+      </div>
+      <button id="play"><svg viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>Pause</span></button>
+    </section>
+    <form>
+      <div class="row"><h2>Customize</h2><button type="reset"><svg viewBox="0 0 20 20"><path d="M3 8a7 7 0 1 1 1 6M3 3v5h5"/></svg>Reset</button></div>
+      <div class="row"><label for="color">Accent color</label><output for="color"></output></div>
+      <div class="palette">
+        <button type="button" aria-label="Coral" data-color="#ff7148"></button>
+        <button type="button" aria-label="Sky" data-color="#57b5ff"></button>
+        <button type="button" aria-label="Lilac" data-color="#ad91ff"></button>
+        <button type="button" aria-label="Mint" data-color="#46d8aa"></button>
+        <button type="button" aria-label="Gold" data-color="#ffc34c"></button>
+        <label class="picker">+<input type="color" id="color" value="#ff7148" aria-label="Custom accent color"></label>
+      </div>
+      <div class="row"><label for="size">Size</label><output for="size"></output></div>
+      <input type="range" min="90" max="240" step="5" value="160" id="size">
+      <div class="row"><label for="speed">Speed</label><output for="speed"></output></div>
+      <input type="range" min="0.5" max="2" step="0.1" value="1" id="speed">
+      <fieldset><legend>Background</legend>
+        <div class="modes">
+          <label><input type="radio" name="theme" value="dark" checked>Dark</label>
+          <label><input type="radio" name="theme" value="light">Light</label>
+        </div>
+      </fieldset>
+      <button type="button" id="copy"><svg viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 4V3H3v9h1"/></svg><span aria-live="polite">Copy CSS</span></button>
+      <textarea hidden aria-label="Select and copy CSS manually" readonly></textarea>
+    </form>
+  </main>
+  <footer><span>Built by <a href="https://mykytamokhyniacv.com/en">Mykyta Mokhynia</a></span><a href="loader.html" download>Download HTML <svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a></footer>
+</body>
+</html>

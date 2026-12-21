@@ -1,9 +1,7 @@
-<!-- Loader example for Angular (*ngIf), also reusable in other frameworks to show during backend data loading -->
-
-<div *ngIf="!isReady" class="loading-page">
-  <div class="loader JS_on">
-    <span class="binary"></span>
-    <span class="binary"></span>
-    <span class="getting-there">LOADING...</span>
-  </div>
+<div class="binary-loader" role="status">
+  <span class="binary-stream" aria-hidden="true">
+    <i>0</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>1</i><i>0</i>
+  </span>
+  <span class="binary-chip" aria-hidden="true"></span>
+  <span class="binary-label">Loading...</span>
 </div>
